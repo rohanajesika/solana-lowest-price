@@ -1,0 +1,29 @@
+# CHECKS — solana-lowest-price (u-hazel-puffin-53-prediction-solana-s-lowest-price-in-69a8448b)
+# Build session: 8 Dec 2026 ~22:00-22:20 WIB (15:00-15:20 UTC). Node 22.23.4.
+
+## Entry output (v2, final)
+$56.42 — SOL breaks the Dec 6 crash low ($56.57) after the $61.15 dead-cat bounce fails.
+- 88 chars / 90 bytes / 1 line — inside the 1-180 gate.
+- sha256: 7be78539155148d0ee3d1f8fa3cb8ccbd8654bc7db4b41ea3e2ce46b8d3c28b9
+
+## Local runs (Node 22.23.4, ~/workspace/makefun/_tools/node-v22.23.4-linux-x64/bin/node)
+- v1: exit 0; 2 runs sha256 266129106d34edf78bffefd0eedc83902679726d13e89aa3f9d6d846872375ca (identical).
+- v2: exit 0; 2 runs sha256 7be78539155148d0ee3d1f8fa3cb8ccbd8654bc7db4b41ea3e2ce46b8d3c28b9 (identical).
+- Grader sim (setpriv nobody, read-only source copy, Node 22.23.4): exit 0, sha256 identical to v2.
+- No fetch, no clock, no randomness; writes only to /output (ENTRY_OUTPUT override for local runs).
+
+## Revision (thinking_revised)
+- v1: "$56.42 — SOL retests the Dec 6 crash low ($56.57) as the $61.15 dead-cat bounce rolls over."
+- v2: "$56.42 — SOL breaks the Dec 6 crash low ($56.57) after the $61.15 dead-cat bounce fails."
+  Mock-judge found v1's verb "retests" less bold than its own number (a $0.15 break below the level);
+  v2 makes the verb match the number. Same derivation, same price.
+
+## Pre-submit review (brief -> evidence)
+- One exact USD price + short reason: "$56.42" + "breaks the Dec 6 crash low ... dead-cat bounce fails" — yes.
+- Exact number, not a range/hedge: $56.42 to the cent — yes.
+- Bold, trader-actionable: -4.8% under build-time $59.26, breaks the weekly low — yes.
+- Concrete reason: two real levels ($56.57 Dec 6 low, $61.15 Dec 7 bounce) + Dec 4-5 -16% crash — yes.
+- Tight, memorable, 1-180 chars: 88 chars, one line — yes.
+- Offline + deterministic in grader: verified above — yes.
+- Data sources: CoinGecko public API, fetched 8 Dec 2026 ~15:00 UTC (Binance geo-blocked from this VM).
+  No invented numbers: every figure in main.ts is from that snapshot.
